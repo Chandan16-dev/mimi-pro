@@ -1,0 +1,119 @@
+:root{
+  --bg1:#5b6cff;
+  --bg2:#6fd0ff;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --muted:#6b7280;
+  --accent:#4f46e5;
+  --accent2:#2563eb;
+  --bubble-me:#4f7cff;
+  --bubble-other:#e9eef7;
+  --green:#10b981;
+  --red:#ef4444;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex; flex-direction:column;
+}
+
+/* Top bar */
+.topbar{
+  width:100%;
+  padding:14px 18px;
+  display:flex; align-items:center; justify-content:space-between;
+  backdrop-filter:saturate(1.2) blur(6px);
+  color:#fff;
+}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+.logo{font-size:26px}
+.name{font-size:20px}
+.online{font-weight:600; display:flex; align-items:center; gap:8px}
+#online-dot, .dot{
+  width:10px; height:10px; border-radius:999px; display:inline-block; background:#22c55e;
+}
+
+/* Landing */
+.landing{flex:1; display:grid; place-items:center; padding:22px}
+.card{
+  width:min(560px,92vw);
+  background:var(--card);
+  border-radius:20px; padding:28px 26px;
+  box-shadow:0 20px 60px rgba(0,0,0,.18);
+}
+h1{margin:0 0 6px 0; font-size:28px}
+.sub{color:var(--muted); margin:0 0 16px}
+.checkbox{display:flex; gap:10px; align-items:flex-start; margin:14px 0}
+.checkbox input{margin-top:3px; transform:scale(1.2)}
+.checkbox a{color:var(--accent2); text-decoration:none}
+.checkbox a:hover{text-decoration:underline}
+.primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff; border:none; border-radius:12px;
+  padding:12px 18px; font-size:16px; font-weight:700; cursor:pointer;
+  width:100%; margin-top:10px;
+}
+.primary[disabled]{opacity:.5; cursor:not-allowed}
+.tiny{margin-top:10px; color:var(--muted); font-size:12px}
+
+/* Chat */
+.hidden{display:none !important}
+.chat{
+  flex:1; display:flex; flex-direction:column;
+  width:min(900px,95vw); margin:0 auto 18px;
+  background:#fff; border-radius:18px; box-shadow:0 16px 48px rgba(0,0,0,.18);
+  overflow:hidden;
+}
+.chat-header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 16px; background:#f7f8ff; border-bottom:1px solid #eef1ff;
+}
+.status{display:flex; align-items:center; gap:10px; font-weight:700}
+.dot.green{background:var(--green)}
+.dot.red{background:var(--red)}
+.actions .ghost{
+  background:transparent; border:1px solid #d1d5db; color:#111827;
+  padding:8px 14px; border-radius:10px; cursor:pointer; font-weight:700;
+}
+.actions .ghost[disabled]{opacity:.5; cursor:not-allowed}
+
+.chat-box{
+  flex:1; padding:16px; overflow:auto; background:#f9fbff;
+  display:flex; flex-direction:column; gap:10px;
+}
+.msg{max-width:75%; padding:10px 12px; border-radius:14px; font-size:15px; line-height:1.35}
+.msg.me{margin-left:auto; background:var(--bubble-me); color:#fff}
+.msg.other{background:var(--bubble-other); color:#0b1220}
+.system{align-self:center; color:var(--muted); font-size:13px; margin:8px 0}
+
+.typing{padding:6px 14px; color:var(--muted); font-size:13px}
+
+.input-row{
+  display:flex; gap:10px; padding:12px; background:#fff; border-top:1px solid #eef1ff;
+}
+#message{
+  flex:1; padding:12px 14px; border:1px solid #e5e7eb; border-radius:12px; font-size:15px;
+}
+.send{
+  padding:12px 16px; border:none; border-radius:12px; background:var(--accent2); color:#fff; font-weight:800; cursor:pointer;
+}
+.send[disabled]{opacity:.5; cursor:not-allowed}
+
+/* Skip button style */
+.skip{
+  padding:12px 16px; border:none; border-radius:12px; background:var(--red); color:#fff; font-weight:800; cursor:pointer;
+}
+
+/* Modal */
+.modal{position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center}
+.modal-content{
+  background:#fff; padding:24px; border-radius:16px; width:min(480px,92vw);
+  box-shadow:0 14px 48px rgba(0,0,0,.28);
+}
+.modal h2{margin-top:0}
+.modal-body{font-size:14px; color:var(--ink); line-height:1.45; margin-bottom:16px}
+.primary.small{padding:8px 14px; font-size:14px}

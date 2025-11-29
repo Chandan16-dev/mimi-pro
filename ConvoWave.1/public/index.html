@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ConvoWave — Talk to Strangers</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🌊</div>
+      <div class="name">ConvoWave</div>
+    </div>
+    <div class="online">
+      <span id="online-dot"></span>
+      <span id="online-count">—</span> online
+    </div>
+  </header>
+
+  <!-- LANDING (T&C) -->
+  <section id="landing" class="landing">
+    <div class="card">
+      <h1>Random Text Chat</h1>
+      <p class="sub">Talk to strangers instantly. No sign-up.</p>
+
+      <label class="checkbox">
+        <input type="checkbox" id="agree" />
+        <span>I confirm I’ve read & agree to the <a href="#" id="show-terms">Terms & Conditions</a> and I am 18+.</span>
+      </label>
+
+      <button id="start" class="primary" disabled>Start Text Chat</button>
+
+      <div class="tiny">
+        By continuing you agree to basic community rules. Keep it friendly.
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT SCREEN -->
+  <section id="chat" class="chat hidden">
+    <div class="chat-header">
+      <div class="status">
+        <span id="state-dot" class="dot red"></span>
+        <span id="state-text">Not connected</span>
+      </div>
+      <!-- 👇 yaha se actions block hata diya -->
+    </div>
+
+    <div id="chat-box" class="chat-box"></div>
+
+    <div id="typing" class="typing hidden">Stranger is typing…</div>
+
+    <div class="input-row">
+      <!-- 👇 Skip button shift karke yaha daala -->
+      <button id="skip" class="ghost" disabled>Skip</button>
+      <input id="message" type="text" placeholder="Type your message…" disabled />
+      <button id="send" class="send" disabled>Send ➤</button>
+    </div>
+  </section>
+
+  <!-- TERMS MODAL (simple) -->
+  <div id="terms" class="modal hidden">
+    <div class="modal-content">
+      <h2>Terms & Conditions</h2>
+      <div class="modal-body">
+        <p>Be kind. No spam, abuse, or illegal content. Conversations are random and ephemeral.</p>
+        <p>By using ConvoWave you confirm you’re at least 18 years old and agree to our community rules.</p>
+      </div>
+      <button id="close-terms" class="primary small">Got it</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
